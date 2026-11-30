@@ -9,6 +9,7 @@
     "dev:seed": "docker compose exec -T backend python -m scripts.seed_dev_data",
     "dev:full": "docker compose up -d --wait && docker compose exec -T backend python -m scripts.seed_dev_data",
     "dev:logs": "docker compose logs -f backend",
-    "frontend:mock": "pnpm --dir health-kicks-frontend start:mock"
+    "frontend:mock": "pnpm --dir health-kicks-frontend start:mock",
+    "frontend:local": "pnpm --dir health-kicks-frontend start:local"
   }
 }
