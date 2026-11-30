@@ -95,19 +95,29 @@ git submodule update --init --recursive
 
 ## 5. Running with Docker Compose
 
-The ecosystem provides a containerized development environment with PostgreSQL 16, LocalStack (DynamoDB, S3, IoT), and Eclipse Mosquitto.
+The ecosystem provides a containerized development environment with PostgreSQL 16, LocalStack 4.14.0 (DynamoDB, S3, IoT, STS, IAM — auto-initialized via `infra/localstack/init-aws.sh`), Eclipse Mosquitto, and Mailpit (local SMTP catch-all).
 
-### A. Start Data Infrastructure & Backend
+### A. One-Command Local Stack + Seeded Data (Recommended)
 ```bash
-docker compose up -d
+pnpm dev:full
 ```
+This runs `docker compose up -d --wait` and executes `python -m scripts.seed_dev_data` inside the backend container (seeding admin `serckdavid@gmail.com`, a trainer account, 3 test devices, 5 activity events, 8 Studio sessions, and 160 DynamoDB IMU readings).
+
+Other root convenience scripts in `package.json`:
+- `pnpm dev:up` / `pnpm dev:down`: Start or stop Docker Compose services.
+- `pnpm dev:seed`: Re-run the idempotent database & DynamoDB seeder.
+- `pnpm dev:logs`: Tail backend container logs.
+- `pnpm frontend:local`: Start the Angular dev server wired to `http://localhost:8000` (real Google OAuth).
+- `pnpm frontend:mock`: Start the Angular dev server in offline mock mode (no backend required).
+
 Available Services:
 - **FastAPI Backend**: http://localhost:8000 (Interactive docs: http://localhost:8000/docs)
 - **PostgreSQL**: `localhost:5432` (Database: `healthkicks`, User: `postgres`)
-- **LocalStack**: `localhost:4566`
+- **LocalStack**: `localhost:4566` (DynamoDB, S3, IoT, STS, IAM)
 - **Mosquitto MQTT**: `localhost:1883` (WebSockets: `localhost:9001`)
+- **Mailpit (SMTP Web UI)**: http://localhost:8025 (SMTP: `localhost:1025`)
 
-### B. Start Complete Stack (Including Angular 22 Frontend)
+### B. Start Complete Stack (Including Nginx Frontend Container)
 ```bash
 docker compose --profile full up -d
 ```
@@ -131,7 +141,9 @@ uv run uvicorn app.main:app --reload --port 8000
 cd health-kicks-frontend
 pnpm install
 pnpm test
-pnpm start
+pnpm start:local   # Connect to local backend (http://localhost:8000)
+# or:
+pnpm start:mock    # Offline mock mode (MockAuthService + mock Studio sessions)
 ```
 
 ### Flutter Mobile App (`health-kicks-mobile/`)
