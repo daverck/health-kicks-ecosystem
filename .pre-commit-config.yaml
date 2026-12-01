@@ -55,6 +55,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(health-kicks/(app/|openapi\.json)|health-kicks-frontend/src/app/models/generated-api\.types\.ts|scripts/verify_openapi_drift\.py)
+      - id: verify-imu-feature-vectors
+        name: verify-imu-feature-vectors
+        entry: python scripts/verify_imu_feature_vectors.py
+        language: system
+        pass_filenames: false
+        files: ^(contracts/imu_features_golden_vectors\.json|health-kicks/tests/fixtures/imu_features_golden_vectors\.json|health-kicks-esp32-s3/test/test_imu_feature_parity/imu_features_golden_vectors\.json|scripts/verify_imu_feature_vectors\.py)
       - id: tofu-fmt
         name: tofu-fmt (OpenTofu formatting check)
         entry: python scripts/verify_tofu_fmt.py
