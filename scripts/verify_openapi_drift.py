@@ -58,7 +58,7 @@ def get_live_fastapi_openapi() -> dict | None:
         return None
 
 
-def verify_openapi_drift(write_mode: bool) -> int:
+def verify_openapi_drift(write_mode: bool, strict: bool = False) -> int:
     print("=" * 60)
     print("HealthKicks Ecosystem - OpenAPI & Frontend Types Drift Check")
     print("=" * 60)
@@ -88,7 +88,12 @@ def verify_openapi_drift(write_mode: bool) -> int:
             else:
                 print("   [OK] health-kicks/openapi.json is 100% in sync with FastAPI code.")
     else:
-        print("   [SKIP] Live FastAPI comparison skipped (dependencies not available).")
+        if strict:
+            errors.append(
+                "[health-kicks/openapi.json] Strict mode enabled: failed to extract live FastAPI schema."
+            )
+        else:
+            print("   [SKIP] Live FastAPI comparison skipped (dependencies not available).")
 
     # 2. Check Frontend generated-api.types.ts
     print("2. Checking Frontend TypeScript types against health-kicks/openapi.json...")
@@ -143,8 +148,13 @@ def main() -> int:
         action="store_true",
         help="Update health-kicks/openapi.json from the live FastAPI app definition",
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail if live FastAPI schema extraction is unavailable (recommended for CI)",
+    )
     args = parser.parse_args()
-    return verify_openapi_drift(write_mode=args.write)
+    return verify_openapi_drift(write_mode=args.write, strict=args.strict)
 
 
 if __name__ == "__main__":

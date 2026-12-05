@@ -40,9 +40,13 @@ jobs:
         run: |
           python scripts/verify_ble_contracts.py
 
+      - name: Verify IMU Feature Golden Vectors Sync
+        run: |
+          python scripts/verify_imu_feature_vectors.py
+
       - name: Verify OpenAPI & Frontend Types Drift
         run: |
-          python scripts/verify_openapi_drift.py
+          python scripts/verify_openapi_drift.py --strict
 
       - name: Verify submodules cleanliness
         run: |

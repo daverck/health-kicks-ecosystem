@@ -48,7 +48,7 @@ repos:
         entry: python scripts/verify_ble_contracts.py
         language: system
         pass_filenames: false
-        files: ^(contracts/|health-kicks-esp32-s3/include/|health-kicks-mobile/.*ble_constants\.dart)
+        files: ^(contracts/|health-kicks-esp32-s3/include/|health-kicks-mobile/.*ble_constants\.dart|scripts/verify_ble_contracts\.py)
       - id: verify-openapi-drift
         name: verify-openapi-drift
         entry: python scripts/verify_openapi_drift.py
